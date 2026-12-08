@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برامج ويندوز</title>
+<meta name="description" content="تحميل تطبيقات ويندوز.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: #f3f5f9; color: #1c2333; line-height: 1.7; }
+  header { background: #1746a2; color: #fff; padding: 40px 16px; text-align: center; }
+  header h1 { font-size: 2rem; }
+  main { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
+  #search { width: 100%; padding: 14px; font: inherit; border: 1px solid #c8cfdd; border-radius: 10px; margin-bottom: 20px; }
+  #apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+  .card { background: #fff; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 2px 8px #0000000f; }
+  .tag { font-size: .8rem; color: #1746a2; }
+  .card p { flex: 1; color: #4a5266; }
+  .card a { background: #1746a2; color: #fff; text-align: center; text-decoration: none; padding: 10px; border-radius: 8px; }
+  #empty { display: none; text-align: center; padding: 30px; }
+  footer { text-align: center; padding: 24px 16px; font-size: .85rem; color: #616a7d; }
+</style>
+</head>
+<body>
+<header>
+  <h1>برامج ويندوز</h1>
+  <p>حمّل التطبيقات التي تحتاجها</p>
+</header>
+
+<main>
+  <input id="search" type="search" placeholder="ابحث عن برنامج أو نوعه..." aria-label="بحث">
+  <div id="apps"></div>
+  <p id="empty">لم نجد برنامجاً بهذا الاسم.</p>
+</main>
+
+<footer>
+  أسماء البرامج ملك لأصحابها.
+</footer>
+
+<script src="apps.js"></script>
+<script>
+const box = document.getElementById("apps");
+
+function show(query) {
+  const q = query.trim().toLowerCase();
+  const found = apps.filter(a => (a[0] + " " + a[1] + " " + a[2]).toLowerCase().includes(q));
+  box.innerHTML = found.map(([name, type, text, url]) => `
+    <article class="card">
+      <span class="tag">${type}</span>
+      <h2>${name}</h2>
+      <p>${text}</p>
+      <a href="${url}" target="_blank" rel="noopener">تحميل</a>
+    </article>`).join("");
+  document.getElementById("empty").style.display = found.length ? "none" : "block";
+}
+
+document.getElementById("search").addEventListener("input", e => show(e.target.value));
+show("");
+</script>
+</body>
+</html>
