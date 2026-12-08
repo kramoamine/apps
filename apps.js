@@ -1,5 +1,109 @@
-// هنا تضع تطبيقاتك. كل تطبيق في سطر بهذا الترتيب:
-// ["الاسم", "النوع", "وصف قصير", "رابط التحميل"],
-const apps = [
-  ["7-Zip", "ضغط الملفات", "لضغط الملفات وفك ضغطها.", "https://www.7-zip.org/"],
+/*
+  لإضافة برنامج جديد: انسخ كائناً، غيّر القيم، ثم احفظ الملف.
+  downloadUrl يجب أن يكون رابطاً رسمياً أو رابط GitHub Releases حقيقياً.
+  youtubeId اختياري: ضع معرّف فيديو YouTube فقط، مثل dQw4w9WgXcQ.
+  أضف الترجمات الاختيارية بالحقول nameAr/nameFr/nameEn وshortDescriptionAr/... إلخ.
+  راجع ADD-APP.md للحصول على قالب كامل.
+*/
+window.APPS = [
+  {
+    id: "powertoys",
+    name: "Microsoft PowerToys",
+    category: "Windows",
+    icon: "PT",
+    accent: "cyan",
+    shortDescription: "مجموعة أدوات مجانية لتحسين استخدام Windows وتسريع العمل اليومي.",
+    description: "PowerToys مجموعة أدوات مفتوحة المصدر من Microsoft لمستخدمي Windows. تضم أدوات مثل FancyZones لترتيب النوافذ وPowerRename وإعادة تحجيم الصور وغيرها.",
+    version: "أحدث إصدار من GitHub",
+    size: "يختلف حسب الإصدار",
+    system: "Windows 10 الإصدار 1803 أو أحدث، وWindows 11",
+    license: "MIT / OSS",
+    image: "assets/powertoys.svg",
+    youtubeId: "",
+    featured: true,
+    addedAt: "2026-12-01",
+    downloadLabel: "صفحة الإصدارات الرسمية",
+    downloadUrl: "https://github.com/microsoft/PowerToys/releases/latest",
+    installSteps: ["افتح صفحة الإصدارات الرسمية.", "حمّل ملف التثبيت المناسب لمعمارية جهازك.", "شغّل الملف واتبع خطوات التثبيت."]
+  },
+  {
+    id: "wireshark",
+    name: "Wireshark",
+    category: "شبكات وأنظمة",
+    icon: "WS",
+    accent: "blue",
+    shortDescription: "محلل بروتوكولات الشبكة لفهم حركة البيانات وتشخيص مشاكل الاتصال.",
+    description: "Wireshark أداة مفتوحة المصدر لتحليل حزم الشبكة لأغراض التعلم والإدارة واستكشاف الأعطال. استخدمها على الشبكات التي تملك تصريحاً لمراقبتها فقط.",
+    version: "أحدث إصدار من الموقع الرسمي",
+    size: "يختلف حسب الإصدار",
+    system: "Windows 10 أو أحدث، مع صلاحيات التثبيت",
+    license: "GPL-2.0",
+    image: "assets/wireshark.svg",
+    youtubeId: "",
+    featured: true,
+    addedAt: "2026-11-24",
+    downloadLabel: "الموقع الرسمي",
+    downloadUrl: "https://www.wireshark.org/download.html",
+    installSteps: ["نزّل النسخة من الموقع الرسمي.", "اقرأ مكونات التثبيت واترك Npcap مفعلاً عند الحاجة.", "افتح Wireshark وابدأ الالتقاط بعد التأكد من الصلاحيات."]
+  },
+  {
+    id: "rufus",
+    name: "Rufus",
+    category: "Windows",
+    icon: "RF",
+    accent: "violet",
+    shortDescription: "إنشاء وحدات USB قابلة للإقلاع من ملفات ISO الرسمية.",
+    description: "Rufus أداة صغيرة لإنشاء USB قابل للإقلاع. استخدم ملف ISO من مصدر رسمي، وتأكد من اختيار وحدة التخزين الصحيحة لأن العملية قد تمسح محتوياتها.",
+    version: "أحدث إصدار من الموقع الرسمي",
+    size: "يختلف حسب الإصدار",
+    system: "Windows 8 أو أحدث",
+    license: "GPL-3.0",
+    image: "assets/rufus.svg",
+    youtubeId: "",
+    featured: false,
+    addedAt: "2026-11-12",
+    downloadLabel: "الموقع الرسمي",
+    downloadUrl: "https://rufus.ie/",
+    installSteps: ["نزّل Rufus من الموقع الرسمي.", "صِل وحدة USB وتأكد من النسخ الاحتياطي.", "اختر ملف ISO واضغط Start بعد مراجعة الخيارات."]
+  },
+  {
+    id: "windows-terminal",
+    name: "Windows Terminal",
+    category: "Windows",
+    icon: "WT",
+    accent: "green",
+    shortDescription: "واجهة حديثة لتشغيل PowerShell وCMD وWSL في مكان واحد.",
+    description: "Windows Terminal تطبيق مفتوح المصدر من Microsoft يجمع PowerShell وCommand Prompt وWSL مع تبويبات وملفات تعريف قابلة للتخصيص.",
+    version: "أحدث إصدار من GitHub",
+    size: "يختلف حسب الإصدار",
+    system: "Windows 10 الإصدار 18362 أو أحدث",
+    license: "MIT",
+    image: "assets/terminal.svg",
+    youtubeId: "",
+    featured: false,
+    addedAt: "2026-10-30",
+    downloadLabel: "صفحة الإصدارات الرسمية",
+    downloadUrl: "https://github.com/microsoft/terminal/releases/latest",
+    installSteps: ["افتح صفحة الإصدارات الرسمية.", "حمّل الحزمة المناسبة أو استخدم Microsoft Store.", "شغّل التطبيق واختر ملف التعريف المطلوب."]
+  },
+  {
+    id: "putty",
+    name: "PuTTY",
+    category: "شبكات وأنظمة",
+    icon: "PS",
+    accent: "orange",
+    shortDescription: "عميل SSH وTelnet وSerial للاتصال بالأجهزة والخوادم.",
+    description: "PuTTY عميل معروف للاتصالات الآمنة عبر SSH وإدارة الجلسات التسلسلية. تحقّق دائماً من بصمة الخادم قبل حفظها.",
+    version: "أحدث إصدار من الموقع الرسمي",
+    size: "يختلف حسب الإصدار",
+    system: "Windows 7 أو أحدث",
+    license: "MIT",
+    image: "assets/putty.svg",
+    youtubeId: "",
+    featured: false,
+    addedAt: "2026-10-16",
+    downloadLabel: "الموقع الرسمي",
+    downloadUrl: "https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html",
+    installSteps: ["نزّل النسخة من الموقع الرسمي.", "شغّل PuTTY واختر نوع الاتصال.", "أدخل عنوان الخادم والمنفذ، ثم راجع بصمة SSH قبل المتابعة."]
+  }
 ];
