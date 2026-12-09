@@ -98,7 +98,7 @@
     const root = $("[data-app-page]"); if (!root) return;
     const a = A.find(x => x.id === new URLSearchParams(location.search).get("id"));
     if (!a) { root.innerHTML = `<section class="content-card page-hero"><h1>${esc(t("pageNotFound"))}</h1><p>${esc(t("pageNotFoundText"))}</p><a class="btn btn-primary" href="index.html">${esc(t("homeButton"))}</a></section>`; return; }
-    document.title = `${a.name} | KramoTECH Apps`;
+    document.title = `${a.name} | KramoTECH Apps`; { const md = document.querySelector('meta[name="description"]'); if (md) md.content = `${a.name} — ${L(a.short)}`; const cn = document.querySelector('link[rel="canonical"]'); if (cn) cn.href = "https://kramoamine.github.io/apps/app.html?id=" + encodeURIComponent(a.id); }
     const own = a.type === "own", dl = httpsUrl(a.downloadUrl), off = httpsUrl(a.officialUrl), v = yt(a.youtubeId);
     const steps = (L(a.steps) || []), feats = (L(a.features) || []), ft = a.fileType || (["exe", "zip"].includes(a.downloadType) ? a.downloadType.toUpperCase() : "");
     const rows = [["version", dash(L(a.version))], ["size", dash(L(a.size))], ["system", dash(L(a.system))], ["license", dash(L(a.license))], ["released", date(a.releaseDate)], ...(ft ? [["fileType", ft]] : []), ...(a.fileName ? [["fileName", a.fileName]] : []), ...(a.architecture ? [["architecture", a.architecture]] : []), ...(a.interface ? [["uiType", a.interface]] : []), ...(a.developer ? [["developer", a.developer]] : [])];
