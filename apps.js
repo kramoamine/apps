@@ -16,7 +16,7 @@ window.APPS = [
     },
     "icon": "KT",
     "accent": "cyan",
-    "image": "assets/ktech-pc.png",
+    "image": "ktech-pc.png",
     "short": {
       "ar": "تطبيق Windows بواجهة رسومية (64-bit) من تطوير KramoTECH.",
       "fr": "Application Windows 64 bits avec interface graphique, développée par KramoTECH.",
@@ -86,7 +86,7 @@ window.APPS = [
     },
     "icon": "WS",
     "accent": "blue",
-    "image": "assets/wireshark.png",
+    "image": "wireshark.png",
     "short": {
       "ar": "محلل بروتوكولات الشبكة لفهم حركة البيانات وتشخيص مشاكل الاتصال.",
       "fr": "Un analyseur de protocoles réseau pour comprendre le trafic et diagnostiquer les connexions.",
@@ -153,7 +153,7 @@ window.APPS = [
     },
     "icon": "RF",
     "accent": "violet",
-    "image": "assets/rufus.png",
+    "image": "rufus.png",
     "short": {
       "ar": "إنشاء وحدات USB قابلة للإقلاع من ملفات ISO الرسمية.",
       "fr": "Créez des clés USB amorçables à partir d'images ISO officielles.",
@@ -220,7 +220,7 @@ window.APPS = [
     },
     "icon": "PP",
     "accent": "violet",
-    "image": "assets/potplayer.png",
+    "image": "potplayer.png",
     "short": {
       "ar": "مشغّل وسائط لتشغيل ملفات الفيديو والصوت على Windows.",
       "fr": "Lecteur multimédia pour lire vidéos et fichiers audio sous Windows.",
@@ -287,7 +287,7 @@ window.APPS = [
     },
     "icon": "CH",
     "accent": "blue",
-    "image": "assets/google-chrome.png",
+    "image": "google-chrome.png",
     "short": {
       "ar": "متصفح ويب من Google لتصفح الإنترنت.",
       "fr": "Navigateur web de Google pour parcourir Internet.",
@@ -354,7 +354,7 @@ window.APPS = [
     },
     "icon": "WR",
     "accent": "orange",
-    "image": "assets/winrar.png",
+    "image": "winrar.png",
     "short": {
       "ar": "أداة لضغط الملفات وفك ضغط الأرشيفات مثل RAR وZIP.",
       "fr": "Outil de compression et de décompression d’archives comme RAR et ZIP.",
@@ -421,7 +421,7 @@ window.APPS = [
     },
     "icon": "BR",
     "accent": "orange",
-    "image": "assets/brave.png",
+    "image": "brave.png",
     "short": {
       "ar": "متصفح ويب يركّز على الخصوصية ويمنع المتتبعات.",
       "fr": "Navigateur web axé sur la confidentialité qui bloque les traqueurs.",

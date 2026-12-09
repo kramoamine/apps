@@ -1,6 +1,6 @@
 # إضافة تطبيق جديد (دون تعديل HTML)
 
-1. ارفع صورة التطبيق إلى `assets/` (مثلاً `my-app.svg` أو `.png` بنسبة 16:9).
+1. ارفع صورة التطبيق إلى جذر المستودع (مثلاً `my-app.svg` أو `.png` بنسبة 16:9).
 2. افتح `apps.js` وانسخ كائناً كاملاً `{ ... }` والصقه داخل القائمة مع **فاصلة** بين الكائنات.
 3. عدّل القيم، ثم **Commit changes**. يظهر التطبيق تلقائياً في المكتبة وله صفحة خاصة.
 
@@ -12,7 +12,7 @@
   "type": "own",                          // own = تطبيقك (قسم KramoTECH Products) | external = برنامج خارجي
   "name": "My App",
   "category": { "ar": "Windows", "fr": "Windows", "en": "Windows" },
-  "image": "assets/my-app.svg",
+  "image": "my-app.svg",
   "short":       { "ar": "وصف قصير", "fr": "Description courte", "en": "Short description" },
   "description": { "ar": "وصف كامل", "fr": "Description complète", "en": "Full description" },
   "version": "1.0.0",
