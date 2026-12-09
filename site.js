@@ -4,6 +4,6 @@ window.SITE = {
   social: {
     facebook: "https://www.facebook.com/KramoTechPC/",
     youtube: "https://www.youtube.com/@KRAMOTechTutorials",
-    github: "" // مثال: "https://github.com/YOUR-USERNAME"
+    github: "" // مثال: "https://github.com/kramoamine"
   }
 };
